@@ -1,0 +1,456 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bp:#D4006A;--bp-l:#F9D0E5;--bp-ll:#FEF0F7;--bp-d:#7B0040;
+  --fis:#E87722;--fis-l:#FDE9D5;--fis-ll:#FFF6EE;--fis-d:#7B3000;
+  --dark:#1A1A2E;--gray:#F4F5F7;--gray2:#E2E3E8;--gray3:#9395A5;--text:#2C2C3E;
+  --amber:#854F0B;--amber-l:#FFF2CC;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--gray);color:var(--text)}
+
+.nav{display:flex;gap:0;background:#fff;border-bottom:2px solid var(--gray2);overflow-x:auto;padding:0 16px}
+.tab{padding:13px 18px;font-size:12.5px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--gray3);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .18s}
+.tab:hover{color:var(--text)}
+.tab.a-bp{color:var(--bp);border-color:var(--bp)}
+.tab.a-fis{color:var(--fis);border-color:var(--fis)}
+.tab.a-am{color:var(--amber);border-color:var(--amber)}
+.tab.a-dark{color:var(--dark);border-color:var(--dark)}
+
+.content{padding:20px 18px}
+
+/* TABLA PRINCIPAL */
+.overview-title{font-size:20px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.overview-sub{font-size:12px;color:var(--gray3);margin-bottom:20px}
+.ov-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.ov-table th{padding:11px 14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--dark);color:#fff;text-align:left}
+.ov-table th:not(:first-child){text-align:center}
+.ov-table td{padding:11px 14px;font-size:12px;border-bottom:1px solid var(--gray2);background:#fff;vertical-align:middle}
+.ov-table td:not(:first-child){text-align:center}
+.ov-table tr:last-child td{border-bottom:none}
+.ov-table tr:hover td{background:var(--gray)}
+.seg-chip{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600}
+.sol-bp{color:var(--bp-d);font-weight:600}
+.sol-fis{color:var(--fis-d);font-weight:600}
+.sol-dual{color:var(--amber);font-weight:600}
+.pv-tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:500}
+
+/* SEGMENTO DETALLE */
+.seg-badge{display:inline-flex;align-items:center;padding:3px 12px;border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:.05em;margin-bottom:10px}
+.seg-title{font-size:22px;font-weight:700;margin-bottom:3px;line-height:1.2}
+.seg-sub{font-size:12px;color:var(--gray3);margin-bottom:16px}
+.info-tabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
+.itab{padding:6px 15px;border-radius:100px;font-size:11.5px;font-weight:500;cursor:pointer;border:1.5px solid var(--gray2);background:#fff;color:var(--gray3);transition:all .15s}
+.itab:hover{border-color:var(--gray3);color:var(--text)}
+.itab.on-bp{background:var(--bp);border-color:var(--bp);color:#fff}
+.itab.on-fis{background:var(--fis);border-color:var(--fis);color:#fff}
+.itab.on-am{background:var(--amber);border-color:var(--amber);color:#fff}
+
+.sec-hdr{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gray3);margin:18px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--gray2);display:flex;align-items:center;gap:8px}
+.sec-hdr:first-child{margin-top:0}
+.sec-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--gray2)}
+.card-top{padding:14px 16px 12px}
+.card-top-title{font-size:12px;font-weight:700;color:#fff;letter-spacing:.03em}
+.card-top-sub{font-size:10px;color:rgba(255,255,255,.8);margin-top:2px}
+.card-body{padding:14px 16px;display:flex;flex-direction:column;gap:11px}
+.rlbl{font-size:10px;font-weight:700;color:var(--gray3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.rval{font-size:12px;color:var(--text);line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.pill{font-size:10px;font-weight:500;padding:3px 9px;border-radius:100px}
+
+/* Fiserv pricing table */
+.fis-table{width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden;font-size:11px;margin-top:4px}
+.fis-table th{background:var(--fis);color:#fff;padding:6px 10px;text-align:center;font-weight:600;font-size:10px;letter-spacing:.04em}
+.fis-table th:first-child{text-align:left}
+.fis-table td{padding:6px 10px;border-bottom:1px solid var(--fis-l);background:#fff;text-align:center;color:var(--text)}
+.fis-table td:first-child{text-align:left;font-weight:500}
+.fis-table tr:last-child td{border-bottom:none}
+.fis-table-wrap{border-radius:8px;overflow:hidden;border:1.5px solid var(--fis-l)}
+.fis-table-title{background:var(--fis-d);color:#fff;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.fis-deb{background:var(--fis-ll);border:1px solid var(--fis-l);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--fis-d);margin-top:6px;display:flex;justify-content:space-between}
+
+.promo-box{border-radius:9px;padding:10px 12px;border:1.5px dashed}
+.promo-item{font-size:11px;display:flex;align-items:baseline;gap:6px;padding:2px 0;line-height:1.4}
+.promo-dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex-shrink:0;margin-top:4px}
+
+.pblock{border-radius:10px;padding:12px 14px}
+.phdr{font-size:10px;font-weight:700;margin-bottom:8px;letter-spacing:.03em;opacity:.85}
+.prow{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-top:1px solid rgba(255,255,255,.12)}
+.prow:first-of-type{border-top:none}
+.plbl{opacity:.75}
+.pval{font-weight:600}
+.ptot{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.3)}
+.ptot-l{font-size:11px;font-weight:600}
+.ptot-v{font-size:20px;font-weight:700}
+.pdeb{display:flex;justify-content:space-between;font-size:10px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.15)}
+
+.cbox{border-radius:10px;padding:11px 14px}
+.ctitle{font-size:12px;font-weight:700;margin-bottom:3px}
+.csub{font-size:11px;opacity:.82;line-height:1.4}
+
+.dual-note{background:var(--amber-l);border:1.5px solid #E2A23B;border-radius:10px;padding:10px 14px;font-size:11px;color:var(--amber);margin-bottom:14px;line-height:1.7}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.dual{grid-template-columns:1fr}}
+</style>
+
+<div id="app">
+<div class="nav" id="nav"></div>
+<div class="content" id="content"></div>
+</div>
+
+<script>
+const PROMOS_BP = [
+  'Tarjeta Naranja — cuotas sin interés en fechas especiales',
+  'Efemérides comerciales — promociones en rubros seleccionados',
+  'Promos Cordobesa — cuotas y descuentos con tarjetas Bancor',
+  'Martes de débito 0% — sin costo para el comercio los días martes',
+];
+
+const SEGS = [
+  {
+    id:'micro', label:'Micro', range:'Hasta $5M / mes',
+    badge:'BEZZA PAY', badgeBg:'linear-gradient(135deg,#D4006A,#A80055)', brand:'bp',
+    desc:'Monotributistas · persona física · sin análisis adicional',
+    pv:'Propuesta Estructural', sol:'Bezza Pay',
+    tipo:'Kiosco, verdulería, carnicería, almacén, panadería, peluquería, ropa y calzado, librería, ferretería chica, etc.',
+    modalidades:['QR presencial','POS Smart','Link de pago','Tienda online gratuita'],
+    terminal:'Smart POS · bonificada 100%',
+    acreditacion:'0 · 2 · 7 · 15 · 21 · 30 · 45 días',
+    planes:['1','3','6','9','12 cuotas'],
+    pricing:{title:'6 cuotas · 21 días hábiles',arancel:'1,99%',tasa:'11,49%',total:'13,48%',deb:'3,19% + IVA'},
+    canal:{title:'Equipo Inbound',sub:'Formulario web'},
+    promos: PROMOS_BP,
+  },
+  {
+    id:'pequeño', label:'Pequeño', range:'$5M – $10M / mes',
+    badge:'BEZZA PAY', badgeBg:'linear-gradient(135deg,#D4006A,#A80055)', brand:'bp',
+    desc:'Monotributistas categorías H–K · Responsable Inscripto',
+    pv:'Propuesta Tier 2', sol:'Bezza Pay',
+    tipo:'Taller mecánico, perfumería, farmacia, indumentaria, materiales de construcción, óptica, etc.',
+    modalidades:['QR presencial','POS Smart','Link de pago','Tienda online gratuita'],
+    terminal:'Smart POS · bonificada 100%',
+    acreditacion:'0 · 2 · 7 · 15 · 21 · 30 · 45 días',
+    planes:['1','3','6','9','12 cuotas'],
+    pricing:{title:'6 cuotas · 21 días hábiles',arancel:'2,49%',tasa:'11,49%',total:'13,98%',deb:'2,39% + IVA'},
+    canal:{title:'Equipo Inbound',sub:'Formulario web'},
+    promos: PROMOS_BP,
+  },
+  {
+    id:'mediano', label:'Mediano', range:'$10M – $30M / mes',
+    badge:'BEZZA PAY', badgeBg:'linear-gradient(135deg,#D4006A,#A80055)', brand:'bp',
+    desc:'Responsable Inscripto consolidado',
+    pv:'Propuesta Tier 3', sol:'Bezza Pay',
+    tipo:'Electrodomésticos, mueblería, taller mecánico grande, cadena de ropa, farmacia, pinturería, colchonería, juguetería, accesorios para vehículos, etc.',
+    modalidades:['QR presencial','POS Smart','Link de pago','Tienda online gratuita'],
+    terminal:'Smart POS · bonificada 100%',
+    acreditacion:'0 · 2 · 7 · 15 · 21 · 30 · 45 días',
+    planes:['1','3','6','9','12 cuotas'],
+    pricing:{title:'6 cuotas · 21 días hábiles',arancel:'1,49%',tasa:'11,49%',total:'12,98%',deb:'1,99% + IVA'},
+    canal:{title:'Equipo Inbound o Equipo Terreno',sub:'Formulario web · Venta presencial por zona'},
+    promos: PROMOS_BP,
+  },
+  {
+    id:'grandes', label:'Grandes Cuentas', range:'$30M – $40M / mes',
+    badge:'ZONA DE ANÁLISIS', badgeBg:'linear-gradient(135deg,#854F0B,#633806)', brand:'dual',
+    desc:'Evaluar la solución según el perfil del comercio',
+    sol:'Bezza Pay o Fiserv', pv:'Según análisis',
+    dual:true,
+    vars:['1 a 3 locales → Bezza Pay · 4 o más sucursales → Fiserv/Payway','Necesidad de integración con sistema de gestión propio','Operatoria solo presencial o también remota / online'],
+    options:[
+      {
+        label:'Bezza Pay — Grandes Cuentas', hdrBg:'linear-gradient(135deg,#D4006A,#A80055)', brand:'bp',
+        condicion:'1 a 3 locales · sin ERP · presencial',
+        tipo:'Empresa mediana · cadena de ropa, distribuidora local, materiales de construcción con varias bocas, etc.',
+        modalidades:['QR presencial','POS Smart','Link de pago','Tienda online'],
+        terminal:'Smart POS · bonificada 100%',
+        acreditacion:'21 días hábiles',
+        planes:['1','4','6','10','12','18 cuotas'],
+        pricing:{title:'6 cuotas · 21 días hábiles · Rango medio',arancel:'1,80%',tasa:'7,95%',total:'9,75%',deb:'2,39% + IVA'},
+        canal:{title:'Equipo Grandes Cuentas',sub:'Reunión virtual con ejecutivo y cliente · exploración integral del negocio'},
+        promos: PROMOS_BP,
+      },
+      {
+        label:'Fiserv / Payway — Inicial', hdrBg:'linear-gradient(135deg,#E87722,#C55E00)', brand:'fis',
+        condicion:'4 o más sucursales · ERP · e-commerce · alto débito',
+        tipo:'Empresa con complejidad operativa · cadena multisucursal, distribuidora con ERP, comercio con venta online activa, etc.',
+        modalidades:['POS multisucursal','E-commerce','Integración ERP'],
+        terminal:'POS Fiserv · bonificada 1 año',
+        acreditacion:'20 días hábiles',
+        planes:[],
+        fisPricing:{
+          title:'FISERV INICIAL',
+          rows:[
+            {cuotas:'3 cuotas',tasa:'3,42%',arancel:'1,80%',plazo:'20 días hábiles'},
+            {cuotas:'6 cuotas',tasa:'7,95%',arancel:'1,80%',plazo:'20 días hábiles'},
+            {cuotas:'12 cuotas',tasa:'16,28%',arancel:'1,80%',plazo:'20 días hábiles'},
+          ],
+          deb:'Débito inmediato · 0,80% + IVA',
+        },
+        canal:{title:'Oficial de sucursal',sub:'Gestiona directamente con Fiserv / Payway'},
+        promos:[],
+      }
+    ],
+  },
+  {
+    id:'estrategico', label:'Estratégico', range:'Más de $40M / mes',
+    badge:'FISERV / PAYWAY', badgeBg:'linear-gradient(135deg,#E87722,#C55E00)', brand:'fis',
+    desc:'Empresa grande · corporativo · gestión directa desde sucursal',
+    pv:'Fiserv Ideal', sol:'Fiserv / Payway',
+    tipo:'Supermercado, cadena retail, distribuidora regional, estación de servicio, hotelería cadena, etc.',
+    modalidades:['POS multisucursal','E-commerce','Integración ERP'],
+    terminal:'POS Fiserv · bonificada 1 año',
+    acreditacion:'20 días hábiles',
+    planes:[],
+    fisPricing:{
+      title:'FISERV IDEAL',
+      rows:[
+        {cuotas:'3 cuotas',tasa:'3,10%',arancel:'1,80%',plazo:'20 días hábiles'},
+        {cuotas:'6 cuotas',tasa:'7,24%',arancel:'1,80%',plazo:'20 días hábiles'},
+        {cuotas:'12 cuotas',tasa:'14,82%',arancel:'1,80%',plazo:'20 días hábiles'},
+      ],
+      deb:'Débito inmediato · 0,80% + IVA',
+    },
+    canal:{title:'Oficial de sucursal',sub:'Gestiona directamente con Fiserv / Payway · ejecutivo dedicado con modelo de atención diferencial'},
+    promos:[],
+  },
+];
+
+const INFO_TABS = [
+  {id:'todo',    label:'Vista completa'},
+  {id:'cliente', label:'Tipo de cliente'},
+  {id:'cobro',   label:'Modalidad de cobro'},
+  {id:'terminal',label:'Terminal y acreditación'},
+  {id:'pricing', label:'Condiciones y aranceles'},
+  {id:'promos',  label:'Promociones'},
+  {id:'canal',   label:'Canal de derivación'},
+];
+
+let activeSeg = 'overview';
+let activeInfo = 'todo';
+
+// ── Overview table ─────────────────────────────────────────────────────────
+function renderOverview() {
+  const rows = [
+    {seg:'Micro',          range:'Hasta $5M/mes',    sol:'Bezza Pay',   pv:'Propuesta Estructural',  term:'Smart POS · bonificada 100%', bp:true},
+    {seg:'Pequeño',        range:'$5M – $10M/mes',   sol:'Bezza Pay',   pv:'Propuesta Tier 2',       term:'Smart POS · bonificada 100%', bp:true},
+    {seg:'Mediano',        range:'$10M – $30M/mes',  sol:'Bezza Pay',   pv:'Propuesta Tier 3',       term:'Smart POS · bonificada 100%', bp:true},
+    {seg:'Grandes Cuentas',range:'$30M – $40M/mes',  sol:'BP o Fiserv', pv:'Según análisis (ver detalle)',term:'Según solución', dual:true},
+    {seg:'Estratégico',    range:'Más de $40M/mes',  sol:'Fiserv/Payway',pv:'Fiserv Ideal',          term:'POS Fiserv · bonificada 1 año', bp:false},
+  ];
+
+  const rowsHtml = rows.map(r=>{
+    const solHtml = r.dual
+      ? `<span class="sol-dual">Bezza Pay o Fiserv</span>`
+      : r.bp
+        ? `<span class="sol-bp">Bezza Pay</span>`
+        : `<span class="sol-fis">Fiserv / Payway</span>`;
+    const pvBg  = r.dual ? '#FFF2CC' : r.bp ? 'var(--bp-ll)' : 'var(--fis-ll)';
+    const pvCol = r.dual ? 'var(--amber)' : r.bp ? 'var(--bp-d)' : 'var(--fis-d)';
+    const segBg = r.dual ? 'var(--amber)' : r.bp ? 'var(--bp)' : 'var(--fis)';
+    const id = r.seg.toLowerCase().replace(' ','');
+    return `<tr onclick="goSeg('${SEGS.find(s=>s.label===r.seg)?.id||'micro'}')" style="cursor:pointer">
+      <td><span class="seg-chip" style="background:${segBg};color:#fff">${r.seg}</span><br><span style="font-size:11px;color:var(--gray3)">${r.range}</span></td>
+      <td>${solHtml}</td>
+      <td><span class="pv-tag" style="background:${pvBg};color:${pvCol}">${r.pv}</span></td>
+      <td style="font-size:11px;color:var(--text)">${r.term}</td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <div class="overview-title">Segmentación comercial</div>
+    <div class="overview-sub">Seleccioná un segmento para ver el detalle completo</div>
+    <table class="ov-table">
+      <thead><tr>
+        <th>Segmento</th>
+        <th>Solución propuesta</th>
+        <th>Propuesta de valor</th>
+        <th>Terminal</th>
+      </tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  `;
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+function pills(items, brand) {
+  const bg  = brand==='bp' ? '#F9D0E5' : '#FDE9D5';
+  const col = brand==='bp' ? '#7B0040' : '#7B3000';
+  return items.map(m=>`<span class="pill" style="background:${bg};color:${col}">${m}</span>`).join('');
+}
+
+function fisPricingBlock(fp) {
+  const rows = fp.rows.map(r=>`
+    <tr><td>${r.cuotas}</td><td>${r.tasa}</td><td>${r.arancel}</td><td>${r.plazo}</td></tr>
+  `).join('');
+  return `
+    <div class="fis-table-wrap">
+      <div class="fis-table-title">${fp.title}</div>
+      <table class="fis-table">
+        <thead><tr><th>Financiación</th><th>Tasa directa</th><th>Arancel</th><th>Plazo de pago</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="fis-deb"><span>Débito inmediato</span><span style="font-weight:700">0,80% + IVA</span></div>
+  `;
+}
+
+function bpPricingBlock(pr) {
+  return `<div class="pblock" style="background:var(--bp)">
+    <div class="phdr" style="color:#fff">${pr.title}</div>
+    <div class="prow" style="color:#fff"><span class="plbl">Arancel</span><span class="pval">${pr.arancel}</span></div>
+    <div class="prow" style="color:#fff"><span class="plbl">Tasa directa</span><span class="pval">${pr.tasa}</span></div>
+    <div class="ptot"><span class="ptot-l" style="color:#fff">Al comercio</span><span class="ptot-v" style="color:#fff">${pr.total}</span></div>
+    <div class="pdeb" style="color:#fff"><span>Débito inmediato</span><span style="font-weight:700">${pr.deb}</span></div>
+  </div>`;
+}
+
+function canalBlock(cn, brand) {
+  const bg = brand==='bp' ? 'var(--bp)' : 'var(--fis)';
+  return `<div class="cbox" style="background:${bg}">
+    <div class="ctitle" style="color:#fff">${cn.title}</div>
+    <div class="csub" style="color:rgba(255,255,255,.85)">${cn.sub}</div>
+  </div>`;
+}
+
+function promoBlock(promos, brand) {
+  if (!promos||!promos.length) return `<div class="rval" style="color:var(--gray3)">No aplica para este segmento</div>`;
+  const bc = brand==='bp' ? 'var(--bp-ll)' : 'var(--fis-ll)';
+  const dc = brand==='bp' ? 'var(--bp)'    : 'var(--fis)';
+  const tc = brand==='bp' ? 'var(--bp-d)'  : 'var(--fis-d)';
+  return `<div class="promo-box" style="background:${bc};border-color:${dc}">
+    ${promos.map(p=>`<div class="promo-item"><span class="promo-dot" style="background:${dc}"></span><span style="color:var(--text)">${p}</span></div>`).join('')}
+  </div>`;
+}
+
+function secHdr(label, color) {
+  return `<div class="sec-hdr"><span class="sec-dot" style="background:${color}"></span>${label}</div>`;
+}
+
+function buildSections(data, info, brand) {
+  const isTodo = info==='todo';
+  const col = brand==='bp' ? 'var(--bp)' : 'var(--fis)';
+  const parts = [];
+
+  if (isTodo||info==='cliente') {
+    if (isTodo) parts.push(secHdr('Tipo de cliente', col));
+    parts.push(`<div class="rval">${data.tipo}</div>`);
+  }
+  if (isTodo||info==='cobro') {
+    if (isTodo) parts.push(secHdr('Modalidad de cobro', col));
+    parts.push(`<div class="pills">${pills(data.modalidades, brand)}</div>`);
+  }
+  if (isTodo||info==='terminal') {
+    if (isTodo) parts.push(secHdr('Terminal y acreditación', col));
+    parts.push(`<div><div class="rlbl">Terminal</div><div class="rval"><strong>${data.terminal}</strong></div></div>`);
+    parts.push(`<div><div class="rlbl">Acreditación</div><div class="rval">${data.acreditacion}</div></div>`);
+  }
+  if (isTodo||info==='pricing') {
+    if (isTodo) parts.push(secHdr('Condiciones y aranceles', col));
+    if (data.planes&&data.planes.length)
+      parts.push(`<div><div class="rlbl">Planes de cuotas</div><div class="pills">${pills(data.planes, brand)}</div></div>`);
+    if (brand==='bp' && data.pricing)
+      parts.push(bpPricingBlock(data.pricing));
+    else if (data.fisPricing)
+      parts.push(fisPricingBlock(data.fisPricing));
+  }
+  if (isTodo||info==='promos') {
+    if (isTodo) parts.push(secHdr('Promociones', col));
+    parts.push(promoBlock(data.promos, brand));
+  }
+  if (isTodo||info==='canal') {
+    if (isTodo) parts.push(secHdr('Canal de derivación', col));
+    parts.push(canalBlock(data.canal, brand));
+  }
+  return parts.join('');
+}
+
+function singleCard(seg, info) {
+  return `<div class="cards"><div class="card">
+    <div class="card-top" style="background:${seg.badgeBg}">
+      <div class="card-top-title">${seg.pv}</div>
+      <div class="card-top-sub">${seg.range}</div>
+    </div>
+    <div class="card-body">${buildSections(seg, info, seg.brand)}</div>
+  </div></div>`;
+}
+
+function dualView(seg, info) {
+  const varsHtml = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--bp);display:inline-block;flex-shrink:0"></span>
+      <span><strong>1 a 3 locales</strong> → Bezza Pay</span>
+      <span style="margin:0 4px;color:var(--gray3)">·</span>
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--fis);display:inline-block;flex-shrink:0"></span>
+      <span><strong>4 o más sucursales</strong> → Fiserv/Payway</span>
+    </div>
+    ${seg.vars.slice(1).map(v=>`<div style="display:flex;gap:6px;align-items:baseline"><span style="width:5px;height:5px;border-radius:50%;background:var(--amber);display:inline-block;flex-shrink:0;margin-top:4px"></span><span>${v}</span></div>`).join('')}
+  `;
+  const cards = seg.options.map(opt=>`
+    <div class="card">
+      <div class="card-top" style="background:${opt.hdrBg}">
+        <div class="card-top-title">${opt.label}</div>
+        <div class="card-top-sub">${opt.condicion}</div>
+      </div>
+      <div class="card-body">${buildSections(opt, info, opt.brand)}</div>
+    </div>
+  `).join('');
+  return `<div class="dual-note"><strong style="color:var(--amber)">Variables a evaluar:</strong><br>${varsHtml}</div>
+  <div class="dual">${cards}</div>`;
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function render() {
+  if (activeSeg==='overview') {
+    document.getElementById('nav').innerHTML = [
+      {id:'overview',label:'Resumen',brand:'dark'},
+      ...SEGS
+    ].map(s=>{
+      const ac = s.id===activeSeg ? 'a-dark' : '';
+      return `<button class="tab ${ac}" onclick="goSeg('${s.id}')">${s.label}</button>`;
+    }).join('');
+    document.getElementById('content').innerHTML = renderOverview();
+    return;
+  }
+
+  const seg = SEGS.find(s=>s.id===activeSeg);
+  const brand = seg.brand;
+  const tabAc = brand==='fis' ? 'a-fis' : brand==='dual' ? 'a-am' : 'a-bp';
+  const itabAc= brand==='fis' ? 'on-fis' : brand==='dual' ? 'on-am' : 'on-bp';
+
+  document.getElementById('nav').innerHTML = [
+    {id:'overview',label:'Resumen',brand:'dark'},
+    ...SEGS
+  ].map(s=>{
+    const isActive = s.id===activeSeg;
+    const ac = isActive ? (s.brand==='fis' ? 'a-fis' : s.brand==='dual' ? 'a-am' : s.id==='overview' ? 'a-dark' : 'a-bp') : '';
+    return `<button class="tab ${ac}" onclick="goSeg('${s.id}')">${s.label}</button>`;
+  }).join('');
+
+  const showPromos = brand!=='fis';
+  const tabs = INFO_TABS.filter(t=>!(t.id==='promos'&&!showPromos));
+  if (!showPromos&&activeInfo==='promos') activeInfo='todo';
+
+  const infoHtml = tabs.map(t=>`
+    <button class="itab ${t.id===activeInfo?itabAc:''}" onclick="setInfo('${t.id}')">${t.label}</button>
+  `).join('');
+
+  const badgeColor = brand==='fis' ? 'var(--fis-d)' : brand==='dual' ? 'var(--amber)' : 'var(--bp-d)';
+  const header = `
+    <div class="seg-badge" style="background:${seg.badgeBg};color:#fff">${seg.badge}</div>
+    <div class="seg-title" style="color:${badgeColor}">${seg.label} <span style="font-weight:400;font-size:17px;color:var(--gray3)">${seg.range}</span></div>
+    <div class="seg-sub">${seg.desc}</div>
+  `;
+
+  const main = seg.dual ? dualView(seg, activeInfo) : singleCard(seg, activeInfo);
+  document.getElementById('content').innerHTML = header + `<div class="info-tabs">${infoHtml}</div>` + main;
+}
+
+function goSeg(id) { activeSeg=id; activeInfo='todo'; render(); }
+function setSeg(id) { activeSeg=id; activeInfo='todo'; render(); }
+function setInfo(id) { activeInfo=id; render(); }
+
+render();
+</script>
